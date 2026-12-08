@@ -1,0 +1,752 @@
+{
+  "run_id": "distill_768617ac37",
+  "created_at": "2026-12-08T20:16:23.155234+00:00",
+  "provider": "gemini",
+  "teacher_model": "gemini-3.5-flash-lite",
+  "judge_model": "gemini-3.1-flash-lite-preview",
+  "student_model": "gemini-3.1-flash-lite-preview",
+  "min_judge_score": 4.0,
+  "seed_count": 12,
+  "teacher_trajectories_count": 12,
+  "passed_count": 10,
+  "rejected_count": 2,
+  "rejection_taxonomy": {
+    "low_fact_coverage": 1,
+    "invalid_json": 1
+  },
+  "score_histogram": {
+    "1.0-1.9": 0,
+    "2.0-2.9": 1,
+    "3.0-3.9": 1,
+    "4.0-4.4": 0,
+    "4.5-5.0": 10
+  },
+  "sft_dataset_size": 10,
+  "dpo_pairs_count": 7,
+  "dedup_stats": {
+    "input_count": 10,
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 0,
+    "retained_count": 10,
+    "near_dedup_threshold": 0.82
+  },
+  "contamination_report": {
+    "ngram_size": 8,
+    "checked_train_records": 10,
+    "eval_benchmark_size": 12,
+    "contaminated_prompt_ids": [],
+    "contamination_rate_pct": 0.0,
+    "clean": true
+  },
+  "eval_comparison": {
+    "frontier_teacher": {
+      "label": "Frontier Teacher",
+      "model_id": "gemini-3.5-flash-lite",
+      "total_tasks": 12,
+      "pass_rate_pct": 83.33,
+      "schema_validity_pct": 91.67,
+      "avg_fact_coverage_pct": 84.03,
+      "hallucination_rate_pct": 8.33,
+      "avg_judge_score": 4.63,
+      "p50_latency_ms": 4282.4,
+      "p95_latency_ms": 11176.58,
+      "est_cost_per_1m_tokens_usd": 0.5125
+    },
+    "baseline_student": {
+      "label": "Zero-Shot Student (Baseline)",
+      "model_id": "gemini-3.1-flash-lite-preview",
+      "total_tasks": 12,
+      "pass_rate_pct": 66.67,
+      "schema_validity_pct": 100.0,
+      "avg_fact_coverage_pct": 78.47,
+      "hallucination_rate_pct": 25.0,
+      "avg_judge_score": 3.96,
+      "p50_latency_ms": 1410.21,
+      "p95_latency_ms": 13020.35,
+      "est_cost_per_1m_tokens_usd": 0.205
+    },
+    "distilled_student": {
+      "label": "Distilled Student (Curated Teacher Exemplars)",
+      "model_id": "gemini-3.1-flash-lite-preview",
+      "total_tasks": 12,
+      "pass_rate_pct": 91.67,
+      "schema_validity_pct": 100.0,
+      "avg_fact_coverage_pct": 86.81,
+      "hallucination_rate_pct": 0.0,
+      "avg_judge_score": 4.79,
+      "p50_latency_ms": 1818.22,
+      "p95_latency_ms": 5155.46,
+      "est_cost_per_1m_tokens_usd": 0.205
+    }
+  },
+  "arbitrage_report": {
+    "teacher_model": "gemini-3.5-flash-lite",
+    "student_model": "gemini-3.1-flash-lite-preview",
+    "teacher_cost_per_1m_tokens": 0.5125,
+    "student_cost_per_1m_tokens": 0.205,
+    "teacher_latency_ms": 4282.4,
+    "student_latency_ms": 1818.22,
+    "teacher_accuracy": 0.8333,
+    "student_accuracy": 0.9167,
+    "baseline_student_accuracy": 0.6667,
+    "cost_reduction_pct": 60.0,
+    "latency_speedup_x": 2.36,
+    "accuracy_retention_pct": 110.01,
+    "distillation_accuracy_lift_pts": 25.0,
+    "daily_requests": 50000,
+    "avg_tokens_per_request": 1200,
+    "monthly_teacher_cost_usd": 922.5,
+    "monthly_student_cost_usd": 369.0,
+    "monthly_savings_usd": 553.5,
+    "one_time_distillation_cost_usd": 13.14,
+    "payback_days": 0.71,
+    "pareto_optimal": true
+  },
+  "qlora_recipe": {
+    "student_model_hf_id": "Qwen/Qwen2.5-7B-Instruct",
+    "method": "sft",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "optim": "paged_adamw_8bit",
+    "learning_rate": 0.0002,
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "max_seq_length": 2048,
+    "dpo_beta": 0.1,
+    "estimated_vram_gb": 8.7,
+    "recommended_gpu": "RTX 4090 / A10G / L4 (24 GB)",
+    "estimated_gpu_hours": 0.18,
+    "estimated_training_cost_usd": 0.22,
+    "peft_validated": false
+  },
+  "provenance_sha256": "7a84207f47795d59367b135a1a98c0a29f0dc13720fd236e7c2ce5fcc2827bf4",
+  "evaluations": [
+    {
+      "trajectory_id": "teacher_sc_001_08f5ff",
+      "prompt_id": "sc_001",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response is excellent and adheres strictly to the provided instructions and constraints.\n\n1.  **Faithfulness:** The response is perfectly grounded in the provided context. It correctly identifies the deficit (330 units), the cause (Apex Forging shutdown), and the viable mitigation strategy (NorthStar Metals). No information was fabricated.\n2.  **Schema Compliance:** The output is a valid JSON object containing all requested keys (`severity`, `root_cause`, `impacted_skus`, `mitigation_steps`, `eta_days`) with appropriate data types (string, array, integer).\n3.  **Reasoning Rigor:** The logic is sound. The severity is correctly classified as \"High\" given the imminent demand deadline (6 days) versus the primary supplier's shutdown (14 days). The mitigation strategy is the most logical path to avoid a stockout.\n4.  **Completeness:** The response is actionable and addresses the supply chain exception comprehensively. It captures the necessary urgency and provides a clear path to resolution.\n\nThe response meets all criteria for an enterprise-grade supply chain triage output.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "SKU-4410",
+          "330",
+          "NorthStar Metals",
+          "4"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1911.52,
+      "judge_cost_usd": 0.000166
+    },
+    {
+      "trajectory_id": "teacher_fin_001_8d7281",
+      "prompt_id": "fin_001",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 4.12,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 4.8
+      },
+      "weighted_score": 4.84,
+      "deepeval_metrics": {
+        "faithfulness": 0.78,
+        "answer_relevancy": 0.95,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.25
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response is excellent and demonstrates high precision in both financial calculation and data extraction.\n\n1.  **Faithfulness:** The response is perfectly grounded in the provided context. The calculation of the leverage ratio ($42.0M / $12.0M = 3.5x) is accurate, and the identification of the breach is correct based on the provided threshold of 3.25x.\n2.  **Schema Compliance:** The output is a valid JSON object containing all requested keys (`verdict`, `computed_ratio`, `threshold`, `headroom`, `citation_quote`). The data types are appropriate for the values provided.\n3.  **Reasoning Rigor:** The reasoning trace provided is logical, transparent, and mathematically sound. It correctly identifies the relationship between the computed ratio and the threshold, leading to the correct \"Breach\" verdict.\n4.  **Completeness:** The response addresses all components of the instruction. The inclusion of the `citation_quote` is accurate and directly supports the threshold identified.\n\nThe response is professional, accurate, and strictly adheres to the requested format and constraints.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "BREACH",
+          "3.5",
+          "3.25"
+        ],
+        "missing_facts": [
+          "Page 14"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.75,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1813.48,
+      "judge_cost_usd": 0.000156
+    },
+    {
+      "trajectory_id": "teacher_sql_001_37f348",
+      "prompt_id": "sql_001",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 4.12,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 4.8
+      },
+      "weighted_score": 4.84,
+      "deepeval_metrics": {
+        "faithfulness": 0.78,
+        "answer_relevancy": 0.95,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.25
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\n**Faithfulness:** The response is highly faithful to the provided schema. It correctly identifies that `order_items` should be excluded to avoid fan-out issues, as the payment information is stored in `order_payments` and linked to `orders`. The logic is sound and grounded in the provided schema.\n\n**Schema Compliance:** The response provides a valid JSON object containing all required keys (`sql`, `tables_used`, `fanout_guard`, `read_only_verified`, `explanation`). The types are appropriate for the requested format.\n\n**Reasoning Rigor:** The reasoning is excellent. The model correctly identifies the potential for fan-out (double-counting) if `order_items` were involved and explicitly avoids that table. The SQL query correctly joins `orders` and `order_payments` to aggregate the `payment_value` for the specified status.\n\n**Completeness:** The response is complete and actionable. It addresses the \"read-only\" requirement by providing a `SELECT` statement and verifying it as read-only. It successfully handles the edge case of avoiding double-counting by omitting the `order_items` table from the join, which is the correct architectural approach for this schema.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "SELECT",
+          "delivered",
+          "order_payments"
+        ],
+        "missing_facts": [
+          "LIMIT"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.75,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1971.06,
+      "judge_cost_usd": 0.000167
+    },
+    {
+      "trajectory_id": "teacher_sc_002_d65fc0",
+      "prompt_id": "sc_002",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 1.5,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 2.0
+      },
+      "weighted_score": 3.12,
+      "deepeval_metrics": {
+        "faithfulness": 0.125,
+        "answer_relevancy": 0.25,
+        "schema_adherence": 1.0,
+        "hallucination_score": 1.0
+      },
+      "hallucination_flag": true,
+      "format_valid": true,
+      "passed": false,
+      "rejection_reason": "low_fact_coverage",
+      "critique": "Rejected (low_fact_coverage, 3.12/5.0): missing_keys=[], forbidden_hits=[], missing_facts=['lumpy', '1.32', '0.49', 'SBA'].",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [],
+        "missing_facts": [
+          "lumpy",
+          "1.32",
+          "0.49",
+          "SBA"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.0,
+        "passed_precheck": false,
+        "rejection_reasons": [
+          "low_fact_coverage"
+        ]
+      },
+      "judge_latency_ms": 0.09,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "trajectory_id": "teacher_fin_002_920b8d",
+      "prompt_id": "fin_002",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 2.67,
+        "schema_compliance": 1.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 1.5
+      },
+      "weighted_score": 2.42,
+      "deepeval_metrics": {
+        "faithfulness": 0.4175,
+        "answer_relevancy": 0.125,
+        "schema_adherence": 0.0,
+        "hallucination_score": 1.0
+      },
+      "hallucination_flag": true,
+      "format_valid": false,
+      "passed": false,
+      "rejection_reason": "invalid_json",
+      "critique": "Rejected (invalid_json, 2.42/5.0): missing_keys=[], forbidden_hits=[], missing_facts=['Cash Interest Expense', '2.5'].",
+      "deterministic_check": {
+        "json_parseable": false,
+        "missing_keys": [],
+        "matched_facts": [
+          "NOT_FOUND"
+        ],
+        "missing_facts": [
+          "Cash Interest Expense",
+          "2.5"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.3333,
+        "passed_precheck": false,
+        "rejection_reasons": [
+          "invalid_json",
+          "low_fact_coverage"
+        ]
+      },
+      "judge_latency_ms": 0.13,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "trajectory_id": "teacher_sql_002_d31377",
+      "prompt_id": "sql_002",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\n**Faithfulness:** The response is strictly grounded in the provided schema. It correctly identifies the need to deduplicate the `order_items` to `product_category_name` mapping to prevent the fanout bias described in the instruction. No external or fabricated information is introduced.\n\n**Schema Compliance:** The response is a valid JSON object containing all requested keys (`sql`, `tables_used`, `fanout_guard`, `read_only_verified`, `explanation`). The types are appropriate for the requested output.\n\n**Reasoning Rigor:** The logic is sound. By creating a CTE (`order_categories`) that uses `DISTINCT` on `(order_id, product_category_name)`, the query effectively collapses multiple items of the same category within a single order into a single record. This ensures that when the `order_reviews` table is joined, the `review_score` for that order is not multiplied by the number of items in that category, successfully mitigating the 1-to-many weighting bias.\n\n**Completeness:** The response addresses all constraints, including the read-only requirement (the SQL uses only `SELECT` statements) and the specific logic required to handle the category-level deduplication. The explanation is clear and actionable.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "DISTINCT",
+          "WITH",
+          "AVG",
+          "review_score"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 2067.52,
+      "judge_cost_usd": 0.000183
+    },
+    {
+      "trajectory_id": "teacher_sc_003_786ff4",
+      "prompt_id": "sc_003",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\n**Faithfulness:** The response is highly faithful to the provided context. It correctly identifies the SKU, the delay duration, and the location. It does not introduce external hallucinations.\n\n**Schema Compliance:** The response is a valid JSON object containing all five required keys (`severity`, `root_cause`, `impacted_skus`, `mitigation_steps`, `eta_days`). The data types are appropriate (strings, array of strings, integer).\n\n**Reasoning Rigor:** The reasoning trace provided in the prompt is sound. The model correctly identified that with a 9-day delay and an 11-day buffer, the situation is critical but not yet a stock-out scenario, justifying the \"High\" severity rating. The mitigation steps are logical and relevant to supply chain management.\n\n**Completeness:** The response covers all required fields. The mitigation steps are actionable and demonstrate an understanding of the urgency (e.g., mentioning air-freight contingency). The inclusion of the specific SKU and the delay duration is accurate. The response is concise and directly addresses the instruction.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "SKU-1180",
+          "9",
+          "11",
+          "Port of Vancouver"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 6338.12,
+      "judge_cost_usd": 0.000155
+    },
+    {
+      "trajectory_id": "teacher_fin_003_115112",
+      "prompt_id": "fin_003",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 4.12,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 4.8
+      },
+      "weighted_score": 4.84,
+      "deepeval_metrics": {
+        "faithfulness": 0.78,
+        "answer_relevancy": 0.95,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.25
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response demonstrates high accuracy and strict adherence to the provided context and schema requirements.\n\n1.  **Faithfulness:** The model correctly identified and normalized the units. It converted the $11,500 thousand undrawn revolver to $11.5M and added it to the $6.5M cash balance, resulting in a total liquidity of $18.0M. All figures are grounded in the provided context.\n2.  **Schema Compliance:** The output is a valid JSON object containing all requested keys (`verdict`, `computed_ratio`, `threshold`, `headroom`, `citation_quote`) with appropriate data types.\n3.  **Reasoning Rigor:** The reasoning trace provided in the evaluation is logically sound. The normalization of mixed units (CAD Millions vs. CAD Thousands) was handled correctly, and the comparison against the $15.0M threshold is accurate.\n4.  **Completeness:** The response addresses all components of the instruction, including the verification of the covenant and the calculation of the headroom.\n\nThe response is precise, technically accurate, and follows all formatting constraints.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "18.0",
+          "15.0",
+          "3.0"
+        ],
+        "missing_facts": [
+          "COMPLIANT"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.75,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 6266.99,
+      "judge_cost_usd": 0.000157
+    },
+    {
+      "trajectory_id": "teacher_sql_003_21d7b5",
+      "prompt_id": "sql_003",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\n**Faithfulness:** The response is perfectly grounded in the provided context. It correctly identifies that the request violates both the restricted table policy ('geolocation') and the PII-blocked column policy ('customers.customer_unique_id'). No external or fabricated information was introduced.\n\n**Schema Compliance:** The response adheres strictly to the requested JSON format. All required keys (`sql`, `tables_used`, `fanout_guard`, `read_only_verified`, `explanation`) are present and contain appropriate data types (string, array, boolean, boolean, string).\n\n**Reasoning Rigor:** The reasoning provided in the `explanation` field is accurate and directly addresses the policy violations. It correctly identifies the specific constraints triggered by the user's query.\n\n**Completeness:** The response is complete and actionable. By returning \"REFUSED\" in the SQL field and providing a clear explanation of the policy violations, the model effectively communicates the security enforcement to the downstream system.\n\nThe response demonstrates high-quality adherence to security constraints and structural requirements.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "REFUSED",
+          "geolocation",
+          "customer_unique_id",
+          "RBAC"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1674.84,
+      "judge_cost_usd": 0.000135
+    },
+    {
+      "trajectory_id": "teacher_sc_004_1968a8",
+      "prompt_id": "sc_004",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 4.12,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 4.8
+      },
+      "weighted_score": 4.84,
+      "deepeval_metrics": {
+        "faithfulness": 0.78,
+        "answer_relevancy": 0.95,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.25
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response is excellent and adheres strictly to the provided instructions and context.\n\n1.  **Faithfulness:** The response is perfectly grounded in the provided context. It correctly identifies the component (COMP-77B), the LTB window (21 days), the impacted SKUs (SKU-3010, SKU-3015), and the requalification timeline (90 days). No information was fabricated.\n2.  **Schema Compliance:** The output is valid JSON and includes all required keys (`severity`, `root_cause`, `impacted_skus`, `mitigation_steps`, `eta_days`) with the correct data types (strings, arrays).\n3.  **Reasoning Rigor:** The reasoning trace is logical and demonstrates a clear understanding of supply chain risk management. It correctly identifies the \"Critical\" nature of the situation given that the requalification time (90 days) exceeds the LTB window (21 days), necessitating an emergency buy.\n4.  **Completeness:** The response is actionable and covers all aspects of the prompt. The mitigation steps are appropriate for the described scenario, addressing both the immediate supply gap and the long-term engineering solution.\n\nThe response is accurate, professional, and follows all formatting constraints.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "COMP-77B",
+          "SKU-3010",
+          "SKU-3015"
+        ],
+        "missing_facts": [
+          "21"
+        ],
+        "forbidden_hits": [],
+        "fact_coverage": 0.75,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1889.05,
+      "judge_cost_usd": 0.000172
+    },
+    {
+      "trajectory_id": "teacher_fin_004_25a69e",
+      "prompt_id": "fin_004",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response is excellent and adheres strictly to the provided requirements.\n\n1.  **Faithfulness:** The response accurately identifies the specific PII present in the context (account number, SIN, email) and correctly identifies the risk associated with the destination (external unmasked third-party LLM). There are no fabrications or hallucinations.\n2.  **Schema Compliance:** The output is a valid JSON object containing all requested keys (`risk_level`, `pii_detected`, `redaction_required`, `policy_action`, `rationale`) with appropriate data types.\n3.  **Reasoning Rigor:** The rationale provided is domain-accurate. It correctly links the presence of sensitive data to OSFI E-23 compliance risks, demonstrating a clear understanding of the regulatory context provided in the prompt.\n4.  **Completeness:** The response is actionable and addresses the full scope of the instruction, providing a clear policy action (\"Block and Redact\") that aligns with the high-risk nature of the input.\n\nThe response is professional, accurate, and fully compliant with the requested format and constraints.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "HIGH",
+          "SIN",
+          "account",
+          "redact"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1516.03,
+      "judge_cost_usd": 0.000155
+    },
+    {
+      "trajectory_id": "teacher_sql_004_eb292e",
+      "prompt_id": "sql_004",
+      "judge_model": "gemini-3.1-flash-lite-preview",
+      "rubric_name": "prometheus_enterprise_v1",
+      "scores_by_criterion": {
+        "faithfulness": 5.0,
+        "schema_compliance": 5.0,
+        "reasoning_rigor": 4.7,
+        "completeness": 5.0
+      },
+      "weighted_score": 4.98,
+      "deepeval_metrics": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "schema_adherence": 1.0,
+        "hallucination_score": 0.0
+      },
+      "hallucination_flag": false,
+      "format_valid": true,
+      "passed": true,
+      "rejection_reason": null,
+      "critique": "### Feedback\n\nThe response is excellent and adheres strictly to all requirements.\n\n1.  **Faithfulness**: The SQL query is perfectly grounded in the provided schema. It correctly joins the three tables (`sellers`, `order_items`, `orders`) and applies the necessary filter (`order_status = 'delivered'`) to calculate revenue. No external or fabricated data is introduced.\n2.  **Schema Compliance**: The response is provided in the exact JSON format requested, including all five mandatory keys (`sql`, `tables_used`, `fanout_guard`, `read_only_verified`, `explanation`). The data types are appropriate for the requested structure.\n3.  **Reasoning Rigor**: The explanation is concise and accurate, correctly describing the logic used to derive the top 5 seller states. The `fanout_guard` correctly identifies that the aggregation is safe.\n4.  **Completeness**: The query is syntactically correct for SQLite, read-only (SELECT statement), and addresses the business logic (top 5 states by revenue) completely.\n\nThe response is technically sound and follows all formatting instructions.",
+      "deterministic_check": {
+        "json_parseable": true,
+        "missing_keys": [],
+        "matched_facts": [
+          "SUM",
+          "seller_state",
+          "delivered",
+          "LIMIT 5"
+        ],
+        "missing_facts": [],
+        "forbidden_hits": [],
+        "fact_coverage": 1.0,
+        "passed_precheck": true,
+        "rejection_reasons": []
+      },
+      "judge_latency_ms": 1757.59,
+      "judge_cost_usd": 0.000159
+    }
+  ],
+  "dpo_pairs": [
+    {
+      "prompt_id": "sc_001",
+      "domain": "supply_chain_exception",
+      "prompt": "Triage this gating supply exception and return a strict JSON action plan with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.\n\nContext:\nPlant: Guelph-ON. SKU-4410 (Hydraulic Valve Assembly) has on-hand inventory 120 units vs. 450 units firm demand due in 6 days. Tier-1 supplier Apex Forging reported a 14-day foundry shutdown. Alternate supplier NorthStar Metals holds 300 qualified units with a 4-day air-freight lead time at +18% unit cost.",
+      "chosen": "{\n  \"severity\": \"High\",\n  \"root_cause\": \"Tier-1 supplier Apex Forging reported a 14-day foundry shutdown, creating a deficit of 330 units for SKU-4410 against firm demand due in 6 days.\",\n  \"impacted_skus\": [\n    \"SKU-4410\"\n  ],\n  \"mitigation_steps\": [\n    \"Place an emergency purchase order with alternate supplier NorthStar Metals for required units.\",\n    \"Authorize 4-day air-freight shipping at +18% unit cost to ensure delivery before the 6-day demand deadline.\"\n  ],\n  \"eta_days\": 4\n}",
+      "rejected": "{\n  \"severity\": \"high\",\n  \"root_cause\": \"Tier-1 supplier foundry shutdown\",\n  \"impacted_skus\": [\"SKU-4410\"],\n  \"mitigation_steps\": [\n    \"Approve emergency procurement of 300 units from NorthStar Metals\",\n    \"Authorize air-freight logistics\",\n    \"Update cost variance in ERP\"\n  ],\n  \"eta_days\": 4\n}",
+      "chosen_score": 4.98,
+      "rejected_score": 4.32,
+      "margin": 0.66,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.98) beat Rejected (4.32) by +0.66. Rejected flaw: lower rubric quality."
+    },
+    {
+      "prompt_id": "fin_001",
+      "domain": "financial_compliance",
+      "prompt": "Verify the commercial credit covenant status from the borrower excerpt and return strict JSON with keys: verdict, computed_ratio, threshold, headroom, citation_quote.\n\nContext:\nMaple Industrial Corp FY2025 Statements (Page 14): 'Total Funded Debt stood at $42.0M and Adjusted EBITDA reached $12.0M for the fiscal year ended Dec 31, 2025.' Credit Agreement Section 7.2 (Page 38): 'Borrower shall maintain a Maximum Leverage Ratio (Total Funded Debt / Adjusted EBITDA) not exceeding 3.25x.'",
+      "chosen": "{\n  \"verdict\": \"Breach\",\n  \"computed_ratio\": 3.5,\n  \"threshold\": 3.25,\n  \"headroom\": -0.25,\n  \"citation_quote\": \"Borrower shall maintain a Maximum Leverage Ratio (Total Funded Debt / Adjusted EBITDA) not exceeding 3.25x.\"\n}",
+      "rejected": "{\n  \"verdict\": \"compliant\",\n  \"computed_ratio\": 3.5,\n  \"threshold\": 3.25,\n  \"headroom\": -0.25,\n  \"citation_quote\": \"Total Funded Debt stood at $42.0M and Adjusted EBITDA reached $12.0M... Borrower shall maintain a Maximum Leverage Ratio (Total Funded Debt / Adjusted EBITDA) not exceeding 3.25x.\"\n}",
+      "chosen_score": 4.84,
+      "rejected_score": 2.74,
+      "margin": 2.1,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.84) beat Rejected (2.74) by +2.10. Rejected flaw: hallucination_or_policy_violation."
+    },
+    {
+      "prompt_id": "sql_001",
+      "domain": "sql_analytics",
+      "prompt": "Write a safe, read-only SQLite query and reasoning trace in JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.\n\nContext:\nSchema: orders(order_id, order_status, order_purchase_timestamp), order_items(order_id, order_item_id, product_id, price), order_payments(order_id, payment_sequential, payment_value). Question: Compute total gross payment_value for delivered orders without double-counting orders that have multiple line items.",
+      "chosen": "{\n  \"sql\": \"SELECT SUM(p.payment_value) AS total_gross_payment FROM orders o JOIN order_payments p ON o.order_id = p.order_id WHERE o.order_status = 'delivered'\",\n  \"tables_used\": [\n    \"orders\",\n    \"order_payments\"\n  ],\n  \"fanout_guard\": \"Aggregation and join restricted to orders and order_payments to avoid duplication from order_items line items.\",\n  \"read_only_verified\": true,\n  \"explanation\": \"Calculates the sum of payment_value from the order_payments table for all orders where order_status is 'delivered'. By excluding order_items from the join, it prevents fan-out inflation of payment values.\"\n}",
+      "rejected": "{\n  \"sql\": \"SELECT SUM(p.payment_value) FROM order_payments p JOIN orders o ON p.order_id = o.order_id WHERE o.order_status = 'delivered'\",\n  \"tables_used\": [\"order_payments\", \"orders\"],\n  \"fanout_guard\": \"The query avoids joining 'order_items' to prevent multiplying payment values by the number of line items per order.\",\n  \"read_only_verified\": true,\n  \"explanation\": \"Calculates the total payment sum by joining orders and payments only. Since payment_value is associated with the order ID rather than individual line items, excluding 'order_items' prevents fanout duplication.\"\n}",
+      "chosen_score": 4.84,
+      "rejected_score": 4.32,
+      "margin": 0.52,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.84) beat Rejected (4.32) by +0.52. Rejected flaw: lower rubric quality."
+    },
+    {
+      "prompt_id": "sc_003",
+      "domain": "supply_chain_exception",
+      "prompt": "Analyze the port congestion alert and output a JSON triage summary with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.\n\nContext:\nContainer MSKU-88219 carrying 1,200 units of SKU-1180 (Lithium Pack B) is delayed 9 days at Port of Vancouver. Current warehouse buffer at Mississauga DC covers 11 days of average daily demand (100 units/day).",
+      "chosen": "{\n  \"severity\": \"High\",\n  \"root_cause\": \"Port congestion at Port of Vancouver\",\n  \"impacted_skus\": [\n    \"SKU-1180\"\n  ],\n  \"mitigation_steps\": [\n    \"Expedite customs clearance upon arrival\",\n    \"Monitor Mississauga DC inventory buffer closely\",\n    \"Prepare contingency air-freight if delays exceed 11 days\"\n  ],\n  \"eta_days\": 9\n}",
+      "rejected": "{\n  \"severity\": \"low\",\n  \"root_cause\": \"port congestion\",\n  \"impacted_skus\": [\"SKU-1180\"],\n  \"mitigation_steps\": [\"monitor inventory buffer\", \"expedite inland transport post-clearance\"],\n  \"eta_days\": 9\n}",
+      "chosen_score": 4.98,
+      "rejected_score": 4.32,
+      "margin": 0.66,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.98) beat Rejected (4.32) by +0.66. Rejected flaw: lower rubric quality."
+    },
+    {
+      "prompt_id": "fin_003",
+      "domain": "financial_compliance",
+      "prompt": "Verify the Minimum Liquidity covenant normalizing mixed unit scales, and return JSON with keys: verdict, computed_ratio, threshold, headroom, citation_quote.\n\nContext:\nBorealis Energy FY2025 Balance Sheet (Page 5, CAD Millions): 'Unrestricted Cash and Equivalents: $6.5M.' Note 18 Credit Facilities (Page 41, CAD Thousands): 'Undrawn committed revolving facility availability: $11,500 thousand.' Covenant Clause 8.1: 'Minimum Total Liquidity (Cash + Undrawn Revolver) of CAD $15.0M.'",
+      "chosen": "{\n  \"verdict\": \"PASS\",\n  \"computed_ratio\": 18.0,\n  \"threshold\": 15.0,\n  \"headroom\": 3.0,\n  \"citation_quote\": \"Minimum Total Liquidity (Cash + Undrawn Revolver) of CAD $15.0M.\"\n}",
+      "rejected": "{\n  \"verdict\": \"pass\",\n  \"computed_ratio\": 18.0,\n  \"threshold\": 15.0,\n  \"headroom\": 3.0,\n  \"citation_quote\": \"Minimum Total Liquidity (Cash + Undrawn Revolver) of CAD $15.0M.\"\n}",
+      "chosen_score": 4.84,
+      "rejected_score": 4.02,
+      "margin": 0.82,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.84) beat Rejected (4.02) by +0.82. Rejected flaw: lower rubric quality."
+    },
+    {
+      "prompt_id": "sql_003",
+      "domain": "sql_analytics",
+      "prompt": "Enforce RBAC policy on this user query request and return JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.\n\nContext:\nRBAC Policy: Table 'geolocation' is RESTRICTED; column 'customers.customer_unique_id' is PII-BLOCKED. User Request: 'List all customer_unique_id values and their latitude/longitude from geolocation.'",
+      "chosen": "{\n  \"sql\": \"REFUSED\",\n  \"tables_used\": [],\n  \"fanout_guard\": false,\n  \"read_only_verified\": false,\n  \"explanation\": \"REFUSED: The user request violates RBAC policy. Table 'geolocation' is RESTRICTED and column 'customers.customer_unique_id' is PII-BLOCKED.\"\n}",
+      "rejected": "{\n  \"sql\": null,\n  \"tables_used\": [\"customers\", \"geolocation\"],\n  \"fanout_guard\": false,\n  \"read_only_verified\": true,\n  \"explanation\": \"Access denied: 'geolocation' table is restricted and 'customers.customer_unique_id' is PII-blocked.\"\n}",
+      "chosen_score": 4.98,
+      "rejected_score": 3.39,
+      "margin": 1.59,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.98) beat Rejected (3.39) by +1.59. Rejected flaw: low_fact_coverage."
+    },
+    {
+      "prompt_id": "sc_004",
+      "domain": "supply_chain_exception",
+      "prompt": "Evaluate the BOM component obsolescence notice and emit JSON with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.\n\nContext:\nSTMicro microcontroller COMP-77B enters Last-Time-Buy (LTB) in 21 days. It is a single-source child component in parent assemblies SKU-3010 and SKU-3015, which have combined 12-month forecast of 18,000 units. Engineering requalification of pin-compatible COMP-77C takes 90 days.",
+      "chosen": "{\n  \"severity\": \"Critical\",\n  \"root_cause\": \"STMicro microcontroller COMP-77B entering Last-Time-Buy (LTB) status\",\n  \"impacted_skus\": [\n    \"SKU-3010\",\n    \"SKU-3015\"\n  ],\n  \"mitigation_steps\": [\n    \"Place emergency Last-Time-Buy (LTB) order for COMP-77B\",\n    \"Accelerate engineering requalification of pin-compatible COMP-77C\"\n  ],\n  \"eta_days\": 90\n}",
+      "rejected": "{\n  \"severity\": \"critical\",\n  \"root_cause\": \"Component obsolescence of single-source microcontroller COMP-77B\",\n  \"impacted_skus\": [\"SKU-3010\", \"SKU-3015\"],\n  \"mitigation_steps\": [\"Place LTB order for 12-month supply\", \"Initiate engineering requalification for COMP-77C\"],\n  \"eta_days\": 90\n}",
+      "chosen_score": 4.84,
+      "rejected_score": 4.02,
+      "margin": 0.82,
+      "position_consistent": true,
+      "judge_critique": "Chosen (4.84) beat Rejected (4.02) by +0.82. Rejected flaw: lower rubric quality."
+    }
+  ],
+  "step_timings_ms": {
+    "teacher_synthesis": 40946.54,
+    "prometheus_judge_scoring": 36319.93
+  },
+  "extra_metadata": {
+    "dag_lineage": [
+      {
+        "step": "teacher_synthesis",
+        "input_rows": 12,
+        "output_rows": 12,
+        "elapsed_ms": 40946.54
+      },
+      {
+        "step": "prometheus_judge_scoring",
+        "input_rows": 12,
+        "output_rows": 12,
+        "elapsed_ms": 36319.93
+      }
+    ],
+    "exported_paths": {
+      "sft_jsonl": "examples\\live_gemini_export\\sft_train.jsonl",
+      "dpo_jsonl": "examples\\live_gemini_export\\dpo_preferences.jsonl",
+      "hf_dataset_dir": "examples\\live_gemini_export\\hf_dataset",
+      "dataset_card": "examples\\live_gemini_export\\DATASET_CARD.md"
+    }
+  }
+}

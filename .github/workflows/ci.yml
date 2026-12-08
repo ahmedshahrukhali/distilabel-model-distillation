@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with ruff
+        run: ruff check src tests eval
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Offline CLI smoke test
+        run: |
+          python -m src.cli run --provider mock --limit-seeds 8 --out /tmp/ci_distill_export
+          python -m src.cli export-recipe --student qwen2.5-7b-instruct --method sft --out /tmp/train_sft.py
+          python -m src.cli export-distilabel --out /tmp/run_distilabel.py
+          python eval/run_benchmark.py --provider mock --out-json /tmp/ci_report.json --out-md /tmp/ci_summary.md

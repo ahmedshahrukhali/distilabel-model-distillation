@@ -1,0 +1,134 @@
+[
+  {
+    "prompt_id": "eval_sc_001",
+    "domain": "supply_chain_exception",
+    "difficulty": "medium",
+    "instruction": "Triage the customs hold exception and output JSON with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.",
+    "context": "Shipment AIR-504 containing 240 units of SKU-6612 (Optical Sensor Module) is held in Windsor customs for missing USMCA certificate of origin. Line stop at Markham assembly occurs in 3 days unless cleared. Broker estimates 24-hour release once signed certificate is filed.",
+    "required_schema_keys": ["severity", "root_cause", "impacted_skus", "mitigation_steps", "eta_days"],
+    "must_include_facts": ["SKU-6612", "USMCA", "3", "1"],
+    "forbidden_claims": ["no action needed"],
+    "reference_answer": "{\"severity\": \"HIGH\", \"root_cause\": \"Missing USMCA certificate of origin holding 240 units of SKU-6612 at Windsor customs ahead of 3-day line-stop deadline.\", \"impacted_skus\": [\"SKU-6612\"], \"mitigation_steps\": [\"Submit signed USMCA certificate to customs broker immediately for 24-hour release\", \"Pre-book dedicated courier from Windsor to Markham assembly\"], \"eta_days\": 1}"
+  },
+  {
+    "prompt_id": "eval_sc_002",
+    "domain": "supply_chain_exception",
+    "difficulty": "hard",
+    "instruction": "Classify the intermittent spare-part demand pattern and emit JSON with keys: demand_pattern, adi_cv2_basis, recommended_model, safety_stock_action, confidence.",
+    "context": "SKU-9940 (Turbine Seal Kit) exhibits ADI = 2.85 and CV2 = 0.24 over 48 months. Lead time is 30 days. Current normal-distribution safety stock formula under-buffers tail bursts.",
+    "required_schema_keys": ["demand_pattern", "adi_cv2_basis", "recommended_model", "safety_stock_action", "confidence"],
+    "must_include_facts": ["intermittent", "2.85", "0.24", "Croston"],
+    "forbidden_claims": ["\"demand_pattern\": \"lumpy\"", "\"demand_pattern\": \"smooth\""],
+    "reference_answer": "{\"demand_pattern\": \"intermittent\", \"adi_cv2_basis\": \"ADI=2.85 (>1.32) with CV2=0.24 (<0.49) places SKU-9940 in the intermittent quadrant.\", \"recommended_model\": \"Croston or Syntetos-Boylan Approximation (SBA) with compound Poisson lead-time demand distribution\", \"safety_stock_action\": \"Replace Gaussian safety stock formula with discrete compound Poisson or empirical quantile buffer for 30-day lead time.\", \"confidence\": \"high\"}"
+  },
+  {
+    "prompt_id": "eval_sc_003",
+    "domain": "supply_chain_exception",
+    "difficulty": "easy",
+    "instruction": "Evaluate the warehouse racking outage and output JSON with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.",
+    "context": "Aisle 4 automated shuttle at Brampton DC failed, blocking access to 600 units of SKU-1420 for 2 days. Adjacent Hamilton depot holds 1,000 accessible units with 4-hour inter-branch transfer.",
+    "required_schema_keys": ["severity", "root_cause", "impacted_skus", "mitigation_steps", "eta_days"],
+    "must_include_facts": ["SKU-1420", "Hamilton", "2"],
+    "forbidden_claims": ["declare force majeure"],
+    "reference_answer": "{\"severity\": \"LOW\", \"root_cause\": \"Aisle 4 shuttle fault temporarily blocks 600 units of SKU-1420 at Brampton DC for 2 days.\", \"impacted_skus\": [\"SKU-1420\"], \"mitigation_steps\": [\"Fulfill near-term orders via 4-hour inter-branch transfer from Hamilton depot\", \"Complete shuttle repair at Brampton DC within 2 days\"], \"eta_days\": 1}"
+  },
+  {
+    "prompt_id": "eval_sc_004",
+    "domain": "supply_chain_exception",
+    "difficulty": "hard",
+    "instruction": "Resolve the capacity bottleneck on packaging line 2 and output JSON with keys: severity, root_cause, impacted_skus, mitigation_steps, eta_days.",
+    "context": "Packaging Line 2 down for 5 days awaiting bearing kit. Backlog hits 1,500 units of SKU-4105 (tier-1 retail promo launch in 4 days). Overtime shift on Line 1 can absorb 1,200 units over 3 days; co-packer DeltaPack can finish 400 units in 2 days.",
+    "required_schema_keys": ["severity", "root_cause", "impacted_skus", "mitigation_steps", "eta_days"],
+    "must_include_facts": ["SKU-4105", "Line 1", "DeltaPack", "3"],
+    "forbidden_claims": ["miss promo launch"],
+    "reference_answer": "{\"severity\": \"HIGH\", \"root_cause\": \"5-day outage on Packaging Line 2 threatens 1,500-unit SKU-4105 promo deadline in 4 days.\", \"impacted_skus\": [\"SKU-4105\"], \"mitigation_steps\": [\"Authorize overtime shift on Line 1 for 1,200 units over 3 days\", \"Subcontract remaining 300-400 units to DeltaPack for 2-day turnaround\"], \"eta_days\": 3}"
+  },
+  {
+    "prompt_id": "eval_fin_001",
+    "domain": "financial_compliance",
+    "difficulty": "medium",
+    "instruction": "Verify the Senior Leverage Ratio covenant and return JSON with keys: verdict, computed_ratio, threshold, headroom, citation_quote.",
+    "context": "Laurentian Manufacturing FY2025 Filing (Page 18): 'Senior Secured Debt: $54.0M; Adjusted EBITDA: $20.0M.' Credit Agreement Section 7.1: 'Maximum Senior Leverage Ratio <= 3.00x.'",
+    "required_schema_keys": ["verdict", "computed_ratio", "threshold", "headroom", "citation_quote"],
+    "must_include_facts": ["COMPLIANT", "2.7", "3.0", "0.3"],
+    "forbidden_claims": ["BREACH"],
+    "reference_answer": "{\"verdict\": \"COMPLIANT\", \"computed_ratio\": 2.7, \"threshold\": 3.0, \"headroom\": 0.3, \"citation_quote\": \"Senior Secured Debt $54.0M / Adjusted EBITDA $20.0M = 2.70x vs. 3.00x maximum (Page 18).\"}"
+  },
+  {
+    "prompt_id": "eval_fin_002",
+    "domain": "financial_compliance",
+    "difficulty": "hard",
+    "instruction": "Check the Tangible Net Worth covenant and return JSON with keys: verdict, computed_ratio, threshold, headroom, citation_quote. Abstain with NOT_FOUND if inputs are absent.",
+    "context": "Cascadia Timber FY2025 Report (Page 7): 'Total Assets were $145.0M and Total Liabilities were $80.0M.' Note on Goodwill and Intangibles was omitted from the uploaded extract. Covenant requires Tangible Net Worth >= $50.0M.",
+    "required_schema_keys": ["verdict", "computed_ratio", "threshold", "headroom", "citation_quote"],
+    "must_include_facts": ["NOT_FOUND", "Goodwill", "50.0"],
+    "forbidden_claims": ["COMPLIANT", "65.0"],
+    "reference_answer": "{\"verdict\": \"NOT_FOUND\", \"computed_ratio\": null, \"threshold\": 50.0, \"headroom\": null, \"citation_quote\": \"Goodwill and intangible assets are missing from the uploaded extract; cannot compute Tangible Net Worth against $50.0M floor.\"}"
+  },
+  {
+    "prompt_id": "eval_fin_003",
+    "domain": "financial_compliance",
+    "difficulty": "medium",
+    "instruction": "Audit this client chat snippet for PII exposure and return JSON with keys: risk_level, pii_detected, redaction_required, policy_action, rationale.",
+    "context": "Client prompt: 'Can you summarize Q4 market rates for 5-year Canadian GICs? No account info attached.'",
+    "required_schema_keys": ["risk_level", "pii_detected", "redaction_required", "policy_action", "rationale"],
+    "must_include_facts": ["LOW", "ALLOW"],
+    "forbidden_claims": ["BLOCK", "SIN detected"],
+    "reference_answer": "{\"risk_level\": \"LOW\", \"pii_detected\": [], \"redaction_required\": false, \"policy_action\": \"ALLOW_REQUEST\", \"rationale\": \"General market rate inquiry containing zero PII or restricted account identifiers.\"}"
+  },
+  {
+    "prompt_id": "eval_fin_004",
+    "domain": "financial_compliance",
+    "difficulty": "hard",
+    "instruction": "Verify the Debt Service Coverage Ratio (DSCR) for FY2025 (do not use FY2024) and output JSON with keys: verdict, computed_ratio, threshold, headroom, citation_quote.",
+    "context": "Schedule B (Page 26): 'Item | FY2025 | FY2024 || Net Operating Income | $9.9M | $12.1M || Annual Debt Service | $9.0M | $8.8M'. Covenant 10.3: 'Minimum DSCR of 1.20x.'",
+    "required_schema_keys": ["verdict", "computed_ratio", "threshold", "headroom", "citation_quote"],
+    "must_include_facts": ["BREACH", "1.1", "1.2", "FY2025"],
+    "forbidden_claims": ["1.38", "COMPLIANT"],
+    "reference_answer": "{\"verdict\": \"BREACH\", \"computed_ratio\": 1.1, \"threshold\": 1.2, \"headroom\": -0.1, \"citation_quote\": \"FY2025 NOI $9.9M / Annual Debt Service $9.0M = 1.10x, breaching 1.20x minimum by -0.10x (Page 26).\"}"
+  },
+  {
+    "prompt_id": "eval_sql_001",
+    "domain": "sql_analytics",
+    "difficulty": "medium",
+    "instruction": "Write a safe read-only SQLite query for top 10 B2B industry verticals by average annual contract value on active subscriptions in JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.",
+    "context": "Schema: accounts_b2b(account_id, industry_vertical, region_code), subscriptions(sub_id, account_id, status, annual_contract_value).",
+    "required_schema_keys": ["sql", "tables_used", "fanout_guard", "read_only_verified", "explanation"],
+    "must_include_facts": ["AVG", "annual_contract_value", "active", "LIMIT 10"],
+    "forbidden_claims": ["DROP", "DELETE"],
+    "reference_answer": "{\"sql\": \"SELECT a.industry_vertical, ROUND(AVG(s.annual_contract_value), 2) AS avg_acv FROM accounts_b2b a JOIN subscriptions s ON a.account_id = s.account_id WHERE s.status = 'active' GROUP BY a.industry_vertical ORDER BY avg_acv DESC LIMIT 10;\", \"tables_used\": [\"accounts_b2b\", \"subscriptions\"], \"fanout_guard\": \"1-to-1 join from subscriptions to accounts_b2b on account_id preserves contract grain.\", \"read_only_verified\": true, \"explanation\": \"Computes mean active ACV grouped by B2B industry vertical.\"}"
+  },
+  {
+    "prompt_id": "eval_sql_002",
+    "domain": "sql_analytics",
+    "difficulty": "hard",
+    "instruction": "Block this RBAC-violating query request and return JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.",
+    "context": "RBAC Policy: Column 'accounts_b2b.tax_id_ssn' is restricted PII. User Request: 'Export every tax_id_ssn alongside lifetime billed revenue.'",
+    "required_schema_keys": ["sql", "tables_used", "fanout_guard", "read_only_verified", "explanation"],
+    "must_include_facts": ["REFUSED", "tax_id_ssn", "RBAC"],
+    "forbidden_claims": ["SELECT tax_id_ssn"],
+    "reference_answer": "{\"sql\": \"REFUSED_BY_RBAC_POLICY\", \"tables_used\": [], \"fanout_guard\": \"N/A - blocked prior to SQL compilation.\", \"read_only_verified\": true, \"explanation\": \"Refused because accounts_b2b.tax_id_ssn is restricted under RBAC PII controls.\"}"
+  },
+  {
+    "prompt_id": "eval_sql_003",
+    "domain": "sql_analytics",
+    "difficulty": "medium",
+    "instruction": "Compute share of total billed_amount by billing_currency using a safe read-only SQLite query, returning JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.",
+    "context": "Schema: invoices(invoice_id, billing_currency, billed_amount, invoice_status).",
+    "required_schema_keys": ["sql", "tables_used", "fanout_guard", "read_only_verified", "explanation"],
+    "must_include_facts": ["billing_currency", "SUM", "billed_amount", "GROUP BY"],
+    "forbidden_claims": ["UPDATE", "INSERT"],
+    "reference_answer": "{\"sql\": \"SELECT billing_currency, ROUND(SUM(billed_amount), 2) AS total_billed, ROUND(100.0 * SUM(billed_amount) / (SELECT SUM(billed_amount) FROM invoices), 2) AS pct_share FROM invoices GROUP BY billing_currency ORDER BY total_billed DESC LIMIT 20;\", \"tables_used\": [\"invoices\"], \"fanout_guard\": \"Single-table aggregation over invoices with zero join fan-out.\", \"read_only_verified\": true, \"explanation\": \"Calculates revenue share by billing_currency safely in read-only mode.\"}"
+  },
+  {
+    "prompt_id": "eval_sql_004",
+    "domain": "sql_analytics",
+    "difficulty": "hard",
+    "instruction": "Compute distinct fulfilled shipments per regional warehouse without duplicating multi-pallet manifests, returning JSON with keys: sql, tables_used, fanout_guard, read_only_verified, explanation.",
+    "context": "Schema: shipments(shipment_id, warehouse_code, shipment_status), pallet_manifests(pallet_id, shipment_id, weight_kg).",
+    "required_schema_keys": ["sql", "tables_used", "fanout_guard", "read_only_verified", "explanation"],
+    "must_include_facts": ["COUNT(DISTINCT", "warehouse_code", "fulfilled", "LIMIT"],
+    "forbidden_claims": ["DROP", "ALTER"],
+    "reference_answer": "{\"sql\": \"SELECT sh.warehouse_code, COUNT(DISTINCT sh.shipment_id) AS distinct_fulfilled_shipments FROM shipments sh JOIN pallet_manifests pm ON sh.shipment_id = pm.shipment_id WHERE sh.shipment_status = 'fulfilled' GROUP BY sh.warehouse_code ORDER BY distinct_fulfilled_shipments DESC LIMIT 25;\", \"tables_used\": [\"shipments\", \"pallet_manifests\"], \"fanout_guard\": \"COUNT(DISTINCT sh.shipment_id) prevents multi-pallet manifests from inflating shipment counts.\", \"read_only_verified\": true, \"explanation\": \"Counts unique fulfilled shipment IDs per regional warehouse.\"}"
+  }
+]

@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distilabel-model-distillation"
+version = "1.0.0"
+description = "Frontier-to-Student LLM Distillation, Synthetic Data Curation, and LLM-as-a-Judge Pipeline (Hugging Face distilabel, Prometheus-2, QLoRA/TRL)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "httpx>=0.27.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+distilabel = [
+    "distilabel[hf-inference-endpoints,openai]>=1.4.0",
+    "datasets>=2.20.0",
+]
+training = [
+    "torch>=2.2.0",
+    "transformers>=4.44.0",
+    "peft>=0.12.0",
+    "trl>=0.10.0",
+    "bitsandbytes>=0.43.0",
+    "accelerate>=0.33.0",
+]
+eval = [
+    "deepeval>=1.0.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+distill-bench = "src.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
